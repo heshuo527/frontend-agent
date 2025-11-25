@@ -61,12 +61,12 @@ export async function applyCodeFixSafely(originalUri: vscode.Uri, newContent: st
 
   const tempUri = originalUri.with({
     path: originalUri.path,
-    query: 'ai-fix'
+    scheme: 'ai-fix'
   });
 
   const contentProvider = new (class implements vscode.TextDocumentContentProvider {
-    onDidChangeEmitter = new vscode.EventEmitter<vscode.Uri>();
-    onDidChange = this.onDidChangeEmitter.event;
+    private _onDidChange = new vscode.EventEmitter<vscode.Uri>();
+    readonly onDidChange = this._onDidChange.event;
 
     provideTextDocumentContent(_uri: vscode.Uri): string {
       return newContent;

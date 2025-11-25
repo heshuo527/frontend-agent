@@ -7,7 +7,7 @@ export function activate(context: vscode.ExtensionContext) {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
       vscode.window.showErrorMessage('No active editor!');
-      return;
+      return; 
     }
     
     // 直接传入 document 对象
@@ -15,4 +15,4 @@ export function activate(context: vscode.ExtensionContext) {
   });
 
   context.subscriptions.push(disposable);
-}
+}  
